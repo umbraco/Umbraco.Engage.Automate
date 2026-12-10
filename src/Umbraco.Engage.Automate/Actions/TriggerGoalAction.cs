@@ -7,8 +7,13 @@ namespace Umbraco.Engage.Automate.Actions;
 /// <summary>
 /// Triggers an Engage goal by its key.
 /// </summary>
+/// <remarks>
+/// Engage records a goal against the current visitor's pageview, which it only has while it handles
+/// a visitor's page request (<see cref="IGoalService.TriggerGoalAsync(Guid, int)"/>). Automate runs
+/// flows in the background, outside any request, so from a flow this action fails.
+/// </remarks>
 [Action("umbracoEngage.triggerGoal", "Trigger Goal",
-    Description = "Triggers an Engage goal by its key.",
+    Description = "Triggers an Engage goal by its key. Engage only triggers goals while it handles a visitor's page request, and Automate runs flows in the background, so this action fails when run from a flow.",
     Group = "Engage",
     Icon = "icon-trophy",
     RequiredSections = [Constants.Sections.Engage])]
@@ -35,7 +40,9 @@ public sealed class TriggerGoalAction : ActionBase<TriggerGoalSettings, TriggerG
         if (!triggered)
         {
             return ActionResult.Failed(
-                new InvalidOperationException($"Goal '{goalKey}' could not be triggered. Verify the goal exists and is active."),
+                new InvalidOperationException(
+                    $"Goal '{goalKey}' could not be triggered. Engage only triggers goals while it handles a visitor's page request, "
+                    + "and Automate runs this flow in the background, outside any request. The goal may also not exist or be inactive."),
                 StepRunErrorCategory.Validation);
         }
 

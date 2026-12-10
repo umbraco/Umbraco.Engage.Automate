@@ -50,6 +50,22 @@ public class TriggerGoalActionTests
     }
 
     [Fact]
+    public async Task GoalServiceReturnsFalse_ExplainsThePageRequestLimit()
+    {
+        var goalKey = Guid.NewGuid();
+        _goalService.Setup(s => s.TriggerGoalAsync(goalKey, 0)).ReturnsAsync(false);
+
+        var result = await ActionTestHarness.For<TriggerGoalAction>()
+            .WithService(_goalService.Object)
+            .WithSettings(new TriggerGoalSettings { GoalKey = goalKey.ToString(), Value = 0 })
+            .ExecuteAsync();
+
+        result.Exception.ShouldNotBeNull();
+        result.Exception.Message.ShouldContain("page request");
+        result.Exception.Message.ShouldContain("background");
+    }
+
+    [Fact]
     public async Task ValidGoalKey_ReturnsSuccess()
     {
         var goalKey = Guid.NewGuid();

@@ -94,7 +94,7 @@ Run Engage operations from an Automate flow.
 
 | Action | What it does |
 |---|---|
-| Trigger Goal | Fires an Engage goal by key for a visitor |
+| Trigger Goal | Fires an Engage goal by key for the current visitor. Engage only triggers goals while it handles a visitor's page request, and Automate runs flows in the background, so this action fails when run from a flow. |
 | Score Persona | Adds a persona score for a visitor; optionally locks them to the persona |
 | Score Customer Journey Step | Adds a customer journey step score for a visitor; optionally locks them to the step |
 
