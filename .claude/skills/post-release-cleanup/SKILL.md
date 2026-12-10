@@ -67,9 +67,10 @@ not on branch push.
    gh release create release-17.1.1 --target support/17.x --latest=false --generate-notes
    ```
    Always pass `--generate-notes` (GitHub's auto-generated summary of merged PRs since the previous
-   release). For the first stable `19.0.0`, also pass `--notes-file` with a short
-   intro and a `## Breaking changes` section copied from "Breaking changes for consumers" in
-   `docs/upgrades/v19.md`; gh puts the `--notes-file` text above the generated notes:
+   release). For a major's first stable release (as for `19.0.0`), also pass `--notes-file` with a short
+   intro and a `## Breaking changes` section copied from "Breaking changes for consumers" in that
+   major's upgrade file (`docs/upgrades/v<major>.md`; v19's is archived at
+   `docs/archive/upgrades/v19.md`); gh puts the `--notes-file` text above the generated notes:
    ```bash
    gh release create release-19.0.0 --target main --generate-notes --notes-file notes.md
    ```
