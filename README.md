@@ -27,10 +27,10 @@ No further wiring is required — the composer is auto-discovered by Umbraco's c
 
 ## Requirements
 
-- .NET 10.0
-- Umbraco CMS 18.x
-- Umbraco Engage 18.x
-- Umbraco.Automate 18.0+
+- .NET 11.0
+- Umbraco CMS 19
+- Umbraco Engage 19
+- Umbraco Automate 19
 
 ## Triggers
 
