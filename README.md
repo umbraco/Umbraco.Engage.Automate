@@ -12,7 +12,7 @@ Umbraco.Engage.Automate is a provider package that connects [Umbraco Engage](htt
 
 ## Key Features
 
-- **20+ triggers** — react to A/B testing, analytics, personalization, segment, customer journey, persona, goal, and campaign events
+- **16 triggers** — react to A/B testing, personalization, segment, customer journey, persona, goal, and campaign events
 - **3 actions** — score personas, score customer journey steps, and trigger goals from automation steps
 - **Bridged notifications** — Engage events are re-published as CMS notifications so Automate's trigger infrastructure can observe them
 - **Zero configuration** — `EngageAutomateComposer` self-registers with Umbraco's composition pipeline
@@ -46,13 +46,6 @@ Fire an Automate flow when something happens in Engage.
 | A/B Test Stopped | An A/B test is ended |
 | A/B Test Variant Saved | A variant on an A/B test is saved |
 
-**Analytics**
-
-| Trigger | Fires when… |
-|---|---|
-| New Session Started | A new visitor session begins |
-| Pageview Extracted | A pageview is processed by Engage |
-
 **Personalization & Segments**
 
 | Trigger | Fires when… |
@@ -66,7 +59,6 @@ Fire an Automate flow when something happens in Engage.
 | Trigger | Fires when… |
 |---|---|
 | Customer Journey Group Saved | A customer journey group is saved |
-| Customer Journey Step Scored | A visitor scores a customer journey step |
 | Customer Journey Step Explicitly Assigned | A visitor is explicitly assigned to a step |
 | Customer Journey Step Assignment Removed | An explicit assignment is removed |
 
@@ -75,7 +67,6 @@ Fire an Automate flow when something happens in Engage.
 | Trigger | Fires when… |
 |---|---|
 | Persona Group Saved | A persona group is saved |
-| Persona Scored | A visitor scores a persona |
 | Persona Explicitly Assigned | A visitor is explicitly assigned to a persona |
 | Persona Assignment Removed | An explicit persona assignment is removed |
 
@@ -84,8 +75,6 @@ Fire an Automate flow when something happens in Engage.
 | Trigger | Fires when… |
 |---|---|
 | Goals Saved | A goals configuration is saved |
-| Custom Goal Completed | A custom goal is completed for a visitor |
-| Client-Side Goal Completed | A client-side goal event fires |
 | Campaign Group Saved | A campaign group is saved |
 
 ## Actions

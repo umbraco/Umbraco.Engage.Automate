@@ -4,7 +4,7 @@ Umbraco Engage triggers and actions for Umbraco Automate - react to personalizat
 
 ### Features
 
-- **20+ Triggers** - React to A/B testing, analytics, personalization, segment, customer journey, persona, goal, and campaign events (e.g. A/B Test Started, Segment Saved, Persona Scored, Custom Goal Completed)
+- **16 Triggers** - React to A/B testing, personalization, segment, customer journey, persona, goal, and campaign events (e.g. A/B Test Started, Segment Saved, Persona Explicitly Assigned, Goals Saved)
 - **3 Actions** - Trigger goals, score personas, and score customer journey steps for visitors from automation steps
 - **Bridged Notifications** - Engage events are re-published as CMS notifications so Automate's trigger infrastructure can observe them
 - **Zero Configuration** - Self-registers with Umbraco's composition pipeline; no further wiring required
